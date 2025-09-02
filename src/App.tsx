@@ -1,24 +1,24 @@
-import React from 'react';
-import logo from './logo.svg';
-import './App.css';
+import React, { useEffect } from "react";
+import { Routes, Route } from "react-router-dom";
+import { useAppDispatch } from "./hooks";
+import Navbar from "./components/Navbar";
+import CategoriesPage from "./pages/CategoriesPage";
+import ProductListPage from "./pages/ProductListPage";
+import CartPage from "./pages/CartPage";
+import HomePage from "./pages/HomePage";
+
 
 function App() {
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.tsx</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+      <div style={{padding:0,margin:0}}>
+        <Navbar />
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/category" element={<CategoriesPage />} />
+          <Route path="/category/:category" element={<ProductListPage />} />
+          <Route path="/cart" element={<CartPage />} />
+        </Routes>
     </div>
   );
 }
